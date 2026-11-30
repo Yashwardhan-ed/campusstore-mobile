@@ -10,6 +10,8 @@ const productImages: Record<string, number> = {
   headphones: require('../../assets/headphones.png'),
   'steel-bottle': require('../../assets/steel-bottle.png'),
   flask: require('../../assets/flask.png'),
+  laundry: require('../../assets/laundry.png'),
+  hooks: require('../../assets/hooks.png'),
 };
 
 type ProductCardProps = {
@@ -39,7 +41,7 @@ export default function ProductCard({ product, onAdd }: ProductCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, borderWidth: 1, borderColor: '#dce3d9', overflow: 'hidden', backgroundColor: 'white' },
+  card: { flex: 1, borderRadius: 16, borderWidth: 1, borderColor: '#dce3d9', overflow: 'hidden', backgroundColor: 'white' },
   image: { width: '100%', height: 110, backgroundColor: '#e3eadc' },
   details: { flex: 1, padding: 12, gap: 6 },
   name: { color: '#183429', fontSize: 16, fontWeight: '700', lineHeight: 21 },

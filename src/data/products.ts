@@ -16,4 +16,6 @@ export const products: Product[] = [
   { id: 'headphones', categoryId: 'study', name: 'Quiet Desk Headphones', price: 499, quantity: '1 wired pair', image: 'headphones' },
   { id: 'steel-bottle', categoryId: 'bottles', name: 'North Quad Steel Bottle', price: 349, quantity: '750 mL', image: 'steel-bottle' },
   { id: 'flask', categoryId: 'bottles', name: 'First Lecture Tea Flask', price: 449, quantity: '500 mL', image: 'flask' },
+  { id: 'laundry-basket', categoryId: 'room', name: 'Hostel Laundry Basket', price: 249, quantity: '1 foldable basket', image: 'laundry' },
+  { id: 'room-hooks', categoryId: 'room', name: 'Desk-Side Wall Hooks', price: 79, quantity: 'Pack of 3', image: 'hooks' },
 ];

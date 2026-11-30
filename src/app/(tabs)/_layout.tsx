@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { Image, StyleSheet } from 'react-native';
 
 export default function TabsLayout() {
   return (
@@ -11,8 +12,28 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 13, fontWeight: '700' },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home' }} />
-      <Tabs.Screen name="explore" options={{ title: 'Explore' }} />
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../../assets/tab-home.png')} style={[styles.icon, { tintColor: color }]} accessible={false} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="explore"
+        options={{
+          title: 'Explore',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../../assets/tab-explore.png')} style={[styles.icon, { tintColor: color }]} accessible={false} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  icon: { width: 22, height: 22 },
+});

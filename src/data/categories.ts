@@ -9,4 +9,5 @@ export const categories: Category[] = [
   { id: 'snacks', name: 'Study Snacks', image: 'snacks' },
   { id: 'study', name: 'Study Gear', image: 'study' },
   { id: 'bottles', name: 'Bottles', image: 'bottles' },
+  { id: 'room', name: 'Room Essentials', image: 'room' },
 ];

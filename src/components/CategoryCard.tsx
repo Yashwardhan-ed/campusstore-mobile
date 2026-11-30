@@ -6,6 +6,7 @@ const categoryImages: Record<string, number> = {
   snacks: require('../../assets/snacks.png'),
   study: require('../../assets/study.png'),
   bottles: require('../../assets/bottles.png'),
+  room: require('../../assets/room.png'),
 };
 
 type CategoryCardProps = {

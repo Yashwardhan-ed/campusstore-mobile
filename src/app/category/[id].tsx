@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import ProductCard from '../../components/ProductCard';
@@ -19,12 +19,32 @@ export default function CategoryScreen() {
     <SafeAreaView style={styles.screen} edges={['left', 'right', 'bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
       {category ? (
-        <ScrollView contentContainerStyle={styles.content}>
-          <Text accessibilityRole="header" style={styles.title}>{category.name}</Text>
-          {categoryProducts.map((product) => (
-            <ProductCard key={product.id} product={product} onAdd={handleAdd} />
-          ))}
-        </ScrollView>
+        <FlatList
+          data={categoryProducts}
+          renderItem={({ item }) => (
+            <View style={styles.productCell}>
+              <ProductCard product={item} onAdd={handleAdd} />
+            </View>
+          )}
+          keyExtractor={(item) => item.id}
+          numColumns={2}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={styles.content}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <Text accessibilityRole="header" style={styles.title}>{category.name}</Text>
+              <Text style={styles.description}>
+                {categoryProducts.length} {categoryProducts.length === 1 ? 'item' : 'items'}
+              </Text>
+            </View>
+          }
+          ListEmptyComponent={
+            <View style={styles.empty}>
+              <Text accessibilityRole="header" style={styles.emptyTitle}>No products yet</Text>
+              <Text style={styles.description}>Check back for new campus essentials in this category.</Text>
+            </View>
+          }
+        />
       ) : (
         <View style={styles.content}>
           <Text accessibilityRole="header" style={styles.title}>Category not found</Text>
@@ -38,6 +58,11 @@ export default function CategoryScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#f6f5ee' },
   content: { padding: 20, gap: 12, width: '100%', maxWidth: 640, alignSelf: 'center' },
+  row: { justifyContent: 'space-between', alignItems: 'stretch' },
+  productCell: { width: '48%' },
+  header: { gap: 4 },
+  empty: { padding: 16, gap: 6, backgroundColor: 'white', borderRadius: 14 },
+  emptyTitle: { color: '#183429', fontSize: 18, fontWeight: '700' },
   title: { color: '#183429', fontSize: 28, fontWeight: '800' },
   description: { color: '#43584e', fontSize: 15, lineHeight: 22 },
 });
