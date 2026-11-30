@@ -14,3 +14,9 @@ Open on a compatible Expo Go device or Android emulator. Press `w` for the web p
 ## Assignment 1
 
 Built the scrollable Home with a safe area, a Flexbox header, an uncontrolled search field and an introduction to the category section.
+
+## Assignment 2
+
+Connected the search field to local state and added a clear action and trimmed query preview. The two-column grid maps over typed category data and shows the selected category in an alert.
+
+Catalog artwork uses rasterized [Noto Emoji glyphs](https://github.com/googlefonts/noto-emoji).
