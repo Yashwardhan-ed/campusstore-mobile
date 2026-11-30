@@ -24,3 +24,7 @@ Catalog artwork uses rasterized [Noto Emoji glyphs](https://github.com/googlefon
 ## Assignment 3
 
 Added a root Stack and a Home/Explore tab layout. Both tabs open the same dynamic category screen. The route reads its ID, looks up the category name and shows a fallback for an unknown ID such as `/category/999`.
+
+## Assignment 4
+
+Added eight typed products across four categories. Category details filter products by category ID and render reusable cards in a ScrollView. Each ADD button shows the selected product name and a cart-coming-soon alert.
