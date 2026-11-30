@@ -20,3 +20,7 @@ Built the scrollable Home with a safe area, a Flexbox header, an uncontrolled se
 Connected the search field to local state and added a clear action and trimmed query preview. The two-column grid maps over typed category data and shows the selected category in an alert.
 
 Catalog artwork uses rasterized [Noto Emoji glyphs](https://github.com/googlefonts/noto-emoji).
+
+## Assignment 3
+
+Added a root Stack and a Home/Explore tab layout. Both tabs open the same dynamic category screen. The route reads its ID, looks up the category name and shows a fallback for an unknown ID such as `/category/999`.
